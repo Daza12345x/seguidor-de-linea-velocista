@@ -114,7 +114,8 @@ Son los valores ajustados para este robot; con otros motores, ruedas o pista hay
 6. Pulsa una última vez y aparta las manos: **la turbina arranca sola** y queda girando a baja
    velocidad. Con la señal **GO**, sube a plena potencia y el robot sale.
 
-Al quitar la señal GO, los motores y la turbina se detienen.
+Al quitar la señal GO, los motores y la turbina se detienen. Si GO vuelve, **ambos arrancan otra vez
+de inmediato**: apaga el robot antes de tocarlo.
 
 > [!CAUTION]
 > La turbina gira a muchas revoluciones. Empieza a girar
