@@ -218,7 +218,7 @@ void freno(boolean left, boolean righ, int value)
 }
 
 
-unsigned int posicion = 0; 
+int posicion = 0; 
 
 int proporcional = 0;      
 int integral = 0;          
@@ -227,17 +227,23 @@ int derivativo = 0;
 int diferencial = 0;   
 int last_prop;         
 int Target = 600;
+bool turbinaEncendida = true; // setup() termina con la turbina en V_TURBINA
 
 
 void loop() {
  val1 = digitalRead(GO);
  if( val1 == 1){
+  if (!turbinaEncendida) { // GO volvio despues de un corte
+    EDF27.setSpeed(V_TURBINA);
+    turbinaEncendida = true;
+  }
 PID();
 frenos_contorno();
 
 }
 else{ 
   EDF27.setSpeed(1000);//Apaga el motor
+  turbinaEncendida = false;
   analogWrite (MOTORRIGH_PWM, 0);
    analogWrite (MOTORLEFT_PWM, 0);}
 }
@@ -281,11 +287,10 @@ int readSensor(void){
   long int p = 0;
    Robot.Leer_Sensores_ir(0); //1 linea blanca 
    p=Robot.proporcional();
-  if(pos>=1450 && p<=-1){
-    p=1600;
-  }
-  if(pos<=100. && p<=-1){
-    p=0;
+  if(p<0){ // linea perdida: decide segun la ultima posicion valida
+    if(pos>=1450)     p=1600;
+    else if(pos<=100) p=0;
+    else              p=pos;
   }
   pos=p;
    return p;
